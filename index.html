@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Usman Bhatti - AI Full-Stack Developer & Prompt Engineer Portfolio">
+    <meta name="keywords" content="AI, ML, Generative AI, Full-Stack Developer, Prompt Engineer, Portfolio">
+    <meta name="author" content="Usman Bhatti">
+    <title>Usman Bhatti | AI Full-Stack Developer & Prompt Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#0F172A',
+                            darker: '#020617',
+                            card: 'rgba(30, 41, 59, 0.5)',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'typing': 'typing 3.5s steps(40, end)',
+                        'blink': 'blink 0.75s step-end infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+            border-radius: 4px;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        /* Neon Glow Effects */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(6, 182, 212, 0.1);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .neon-border {
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), inset 0 0 15px rgba(139, 92, 246, 0.05);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero Background Animation */
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            to { box-shadow: 0 0 40px rgba(6, 182, 212, 0.4), 0 0 60px rgba(139, 92, 246, 0.2); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15), 0 0 30px rgba(6, 182, 212, 0.1);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Profile Image */
+        .profile-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4, #c084fc, #818cf8);
+            animation: rotate 4s linear infinite;
+        }
+
+        .profile-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #0F172A;
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0F172A;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Badge Animation */
+        .badge-float {
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+
+        .badge-float:nth-child(2) { animation-delay: 0.5s; }
+        .badge-float:nth-child(3) { animation-delay: 1s; }
+        .badge-float:nth-child(4) { animation-delay: 1.5s; }
+        .badge-float:nth-child(5) { animation-delay: 2s; }
+        .badge-float:nth-child(6) { animation-delay: 2.5s; }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #8b5cf6, #06b6d4, #8b5cf6);
+            transform: translateX(-50%);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 24px;
+            }
+            .timeline-dot {
+                left: 24px;
+            }
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #e2e8f0;
+            margin: 6px 0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Form focus */
+        .form-input:focus {
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Skill bar animation */
+        .skill-bar {
+            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+            height: 4px;
+            border-radius: 2px;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-bar.active {
+            transform: scaleX(1);
+        }
+
+        /* Loading screen */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #8b5cf6;
+            border-right-color: #06b6d4;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            z-index: 10000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Active nav */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #22d3ee;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <div class="loader-ring mx-auto mb-4"></div>
+            <p class="text-slate-400 text-sm font-mono">Loading Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast glass-card text-white font-medium" id="toast">
+        <i class="fas fa-check-circle text-emerald-400 mr-2"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#hero" class="text-xl font-bold gradient-text font-mono">
+                    &lt;UB /&gt;
+                </a>
+
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#about" class="nav-link px-4 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors">About</a>
+                    <a href="#skills" class="nav-link px-4 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link px-4 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
+                    <a href="#experience" class="nav-link px-4 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors">Experience</a>
+                    <a href="#contact" class="ml-4 px-5 py-2 btn-primary text-white text-sm rounded-full font-medium">
+                        Contact Me
+                    </a>
+                </div>
+
+                <button class="hamburger md:hidden z-50" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden fixed inset-0 bg-slate-900/95 backdrop-blur-xl hidden flex-col items-center justify-center z-40" id="mobileMenu">
+            <div class="flex flex-col items-center space-y-8">
+                <a href="#about" class="mobile-nav-link text-2xl text-slate-300 hover:text-cyan-400 transition-colors font-medium">About</a>
+                <a href="#skills" class="mobile-nav-link text-2xl text-slate-300 hover:text-cyan-400 transition-colors font-medium">Skills</a>
+                <a href="#projects" class="mobile-nav-link text-2xl text-slate-300 hover:text-cyan-400 transition-colors font-medium">Projects</a>
+                <a href="#experience" class="mobile-nav-link text-2xl text-slate-300 hover:text-cyan-400 transition-colors font-medium">Experience</a>
+                <a href="#contact" class="mobile-nav-link mt-4 px-8 py-3 btn-primary text-white rounded-full text-lg font-medium">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full glass-card mb-6 text-sm text-cyan-400 font-mono">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></span>
+                        Available for Internship
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        Hi, I'm <br>
+                        <span class="gradient-text">Usman Bhatti</span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl text-slate-300 mb-2 font-light">
+                        AI Full-Stack Developer & <span class="text-cyan-400 font-medium">Prompt Engineer</span>
+                    </p>
+
+                    <p class="text-slate-400 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                        Building modern web applications with Full-Stack technologies & Generative AI assistance. Currently seeking AI/Full-Stack Internship opportunities.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+                        <a href="#projects" class="px-8 py-3.5 btn-primary text-white rounded-full font-semibold text-base inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-rocket"></i> View Projects
+                        </a>
+                        <a href="#contact" class="px-8 py-3.5 btn-outline text-slate-200 rounded-full font-semibold text-base inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-envelope"></i> Contact Me
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-violet-400 neon-border">Python</span>
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-cyan-400 neon-border">JavaScript</span>
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-emerald-400 neon-border">Tailwind CSS</span>
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-amber-400 neon-border">LLMs</span>
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-pink-400 neon-border">Prompt Engineering</span>
+                        <span class="badge-float px-4 py-2 glass-card rounded-full text-xs font-mono text-sky-400 neon-border">Git/GitHub</span>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0">
+                    <div class="profile-container animate-float">
+                        <div class="w-[200px] h-[200px] rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center relative z-[1]">
+                            <span class="text-6xl font-bold text-white z-[1]">UB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce z-10">
+            <span class="text-slate-500 text-xs mb-2 font-mono">SCROLL DOWN</span>
+            <i class="fas fa-chevron-down text-slate-500"></i>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="py-20 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-cyan-400 font-mono text-sm mb-3 tracking-wider uppercase">Get To Know Me</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                    About <span class="gradient-text">Me</span>
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="reveal">
+                    <div class="glass-card rounded-2xl p-8 lg:p-10 neon-border">
+                        <h3 class="text-2xl font-bold mb-6 gradient-text-alt">My Journey</h3>
+                        <div class="space-y-4 text-slate-300 leading-relaxed">
+                            <p>
+                                Transitioning from a fast-paced retail and operations background into the exciting world of <span class="text-cyan-400 font-medium">Artificial Intelligence</span> and <span class="text-violet-400 font-medium">Full-Stack Development</span>.
+                            </p>
+                            <p>
+                                I leverage <span class="text-cyan-400 font-medium">Generative AI tools</span> and modern development frameworks to build web applications rapidly. My background in customer-facing roles has given me strong problem-solving abilities and the drive to deliver quality results fast.
+                            </p>
+                            <p>
+                                I'm actively building projects, learning <span class="text-violet-400 font-medium">LLM integration</span>, <span class="text-violet-400 font-medium">Prompt Engineering</span>, and full-stack development. Currently seeking an <span class="text-emerald-400 font-medium">AI / Software Engineering Internship</span> to grow and contribute.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 text-center card-hover neon-border">
+                        <div class="text-4xl font-bold gradient-text mb-2 font-mono" data-count="5">0</div>
+                        <p class="text-slate-400 text-sm">Technologies Learning</p>
+                    </div>
+                    <div class="reveal reveal-delay-2 glass-card rounded-2xl p-6 text-center card-hover neon-border">
+                        <div class="text-4xl font-bold gradient-text mb-2 font-mono" data-count="3">0</div>
+                        <p class="text-slate-400 text-sm">Projects Built</p>
+                    </div>
+                    <div class="reveal reveal-delay-3 glass-card rounded-2xl p-6 text-center card-hover neon-border">
+                        <div class="text-4xl font-bold gradient-text mb-2 font-mono" data-count="100">0</div>
+                        <p class="text-slate-400 text-sm">Commitment %</p>
+                    </div>
+                    <div class="reveal reveal-delay-4 glass-card rounded-2xl p-6 text-center card-hover neon-border">
+                        <div class="text-4xl font-bold gradient-text mb-2 font-mono">24/7</div>
+                        <p class="text-slate-400 text-sm">Always Learning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section id="skills" class="py-20 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-cyan-400 font-mono text-sm mb-3 tracking-wider uppercase">What I Work With</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                    Technical <span class="gradient-text">Skills</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- AI & LLMs -->
+                <div class="reveal glass-card rounded-2xl p-6 card-hover neon-border group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-purple-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-brain text-white text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">Generative AI & LLMs</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">Prompt Engineering</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">RAG Concepts</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">Model Integration</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">LLM Workflows</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">NLP Basics</span>
+                    </div>
+                </div>
+
+                <!-- ML & Python -->
+                <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 card-hover neon-border group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-code text-white text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">ML & Python</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Python</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">ML Basics</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Data Handling</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">AI-Assisted Dev</span>
+                    </div>
+                </div>
+
+                <!-- Web Dev -->
+                <div class="reveal reveal-delay-2 glass-card rounded-2xl p-6 card-hover neon-border group">
+                    <div class="w-12 h-12 rounded-gradient bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-globe text-white text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">Full-Stack Web Dev</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">HTML5</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">CSS3</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">JavaScript</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">Tailwind CSS</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="reveal reveal-delay-3 glass-card rounded-2xl p-6 card-hover neon-border group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-white text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">Soft Skills & Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Git/GitHub</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Problem-Solving</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Quick Learner</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Adaptability</span>
+                        <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Fast Execution</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="projects" class="py-20 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-cyan-400 font-mono text-sm mb-3 tracking-wider uppercase">My Work</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                    Featured <span class="gradient-text">Projects</span>
+                </h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-violet-600 text-white" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all glass-card text-slate-300 hover:text-white" data-filter="fullstack">
+                    Full-Stack
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all glass-card text-slate-300 hover:text-white" data-filter="ai">
+                    AI/ML
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all glass-card text-slate-300 hover:text-white" data-filter="web">
+                    Web Apps
+                </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="projectsGrid">
+                <!-- Project 1: ProTrucktor -->
+                <div class="project-card reveal glass-card rounded-2xl overflow-hidden card-hover neon-border group" data-category="fullstack web">
+                    <div class="h-48 bg-gradient-to-br from-violet-600/20 to-cyan-500/20 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-truck text-6xl text-violet-400/30 group-hover:text-violet-400/60 transition-all group-hover:scale-110"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-violet-500/20 text-violet-400">Full-Stack</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-400">Web App</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">ProTrucktor</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Logistics management interface and responsive web application built using modern frontend technologies.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/usman472" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-slate-300 hover:text-white text-sm transition-all hover:border-violet-500/40 border border-transparent">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: AI-Powered Apps -->
+                <div class="project-card reveal reveal-delay-1 glass-card rounded-2xl overflow-hidden card-hover neon-border group" data-category="ai fullstack">
+                    <div class="h-48 bg-gradient-to-br from-emerald-600/20 to-cyan-500/20 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-robot text-6xl text-cyan-400/30 group-hover:text-cyan-400/60 transition-all group-hover:scale-110"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400">AI/ML</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-violet-500/20 text-violet-400">Full-Stack</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">AI-Powered Full-Stack Apps</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Custom web applications built leveraging LLMs, modern web APIs, and AI-assisted development workflow.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/usman472" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-slate-300 hover:text-white text-sm transition-all hover:border-cyan-500/40 border border-transparent">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: AI Portfolio -->
+                <div class="project-card reveal reveal-delay-2 glass-card rounded-2xl overflow-hidden card-hover neon-border group" data-category="web">
+                    <div class="h-48 bg-gradient-to-br from-amber-600/20 to-pink-500/20 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-briefcase text-6xl text-amber-400/30 group-hover:text-amber-400/60 transition-all group-hover:scale-110"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-400">Web App</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">AI Portfolio Website</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Responsive portfolio showcasing AI projects, GitHub repositories, and interactive demos with cyberpunk aesthetic.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/usman472" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-slate-300 hover:text-white text-sm transition-all hover:border-amber-500/40 border border-transparent">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="https://github.com/usman472" target="_blank" class="inline-flex items-center gap-2 px-8 py-3.5 btn-outline text-slate-200 rounded-full font-semibold">
+                    <i class="fab fa-github"></i> View All on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section id="experience" class="py-20 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-cyan-400 font-mono text-sm mb-3 tracking-wider uppercase">My Path</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                    Professional <span class="gradient-text">Experience</span>
+                </h2>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-12 reveal">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="md:ml-[55%] md:pl-8">
+                        <div class="glass-card rounded-2xl p-6 lg:p-8 neon-border card-hover">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">2026</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Self-Directed</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">AI/ML Self-Directed Learning</h3>
+                            <p class="text-slate-400 text-sm mb-3 font-mono">2025 – Present</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Actively building AI/ML projects, learning LLM integration, prompt engineering, and full-stack development. Creating generative AI pipelines and web applications.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative mb-12 reveal">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="md:mr-[55%] md:pr-8 md:text-right">
+                        <div class="glass-card rounded-2xl p-6 lg:p-8 neon-border card-hover">
+                            <div class="flex items-center gap-2 mb-3 md:justify-end">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">Jan 2026 – Jun 2026</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Cashier & Operations Assistant</h3>
+                            <p class="text-cyan-400 text-sm mb-3">Cut Five Barbershop, Doha, Qatar</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Managed daily operations, customer interaction, and transaction accuracy in a fast-paced environment. Developed strong problem-solving and communication skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative mb-12 reveal">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="md:ml-[55%] md:pl-8">
+                        <div class="glass-card rounded-2xl p-6 lg:p-8 neon-border card-hover">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">2024 – Jan 2026</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Bakery Assistant & Shop Worker</h3>
+                            <p class="text-cyan-400 text-sm mb-3">Pakistan</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Oversaw inventory management, customer service, and daily operational logistics. Built foundational skills in operations and team coordination.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="relative reveal">
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="md:mr-[55%] md:pr-8 md:text-right">
+                        <div class="glass-card rounded-2xl p-6 lg:p-8 neon-border card-hover">
+                            <div class="flex items-center gap-2 mb-3 md:justify-end">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-violet-500/10 text-violet-400 border border-violet-500/20">Education</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Intermediate (I.Com)</h3>
+                            <p class="text-cyan-400 text-sm mb-3">Pakistan, 2025</p>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Completed Intermediate in Commerce. Currently expanding skills in AI/ML and Full-Stack Development through self-directed learning and project building.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="py-20 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-cyan-400 font-mono text-sm mb-3 tracking-wider uppercase">Get In Touch</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                    Contact <span class="gradient-text">Me</span>
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form id="contactForm" class="glass-card rounded-2xl p-8 lg:p-10 neon-border">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 outline-none transition-all"
+                                    placeholder="Your name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 outline-none transition-all"
+                                    placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-slate-300 mb-2">Subject</label>
+                                <input type="text" id="subject" name="subject" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 outline-none transition-all"
+                                    placeholder="Subject">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 outline-none transition-all resize-none"
+                                    placeholder="Your message..."></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn"
+                                class="w-full py-3.5 btn-primary text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2">
+                                <span id="submitText">Send Message</span>
+                                <i class="fas fa-paper-plane" id="submitIcon"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="reveal reveal-delay-2 space-y-6">
+                    <div class="glass-card rounded-2xl p-8 neon-border">
+                        <h3 class="text-xl font-bold text-white mb-6">Let's Connect</h3>
+                        <p class="text-slate-300 mb-8 leading-relaxed">
+                            I'm actively seeking AI / Software Engineering Internship opportunities. Feel free to reach out for collaborations, questions, or just to say hello!
+                        </p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">Phone</p>
+                                    <p class="text-white font-medium">+974 30106799</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">Email</p>
+                                    <p class="text-white font-medium">usman.bhatti@example.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">Location</p>
+                                    <p class="text-white font-medium">Doha, Qatar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a href="https://github.com/usman472" target="_blank"
+                            class="flex-1 glass-card rounded-xl p-5 flex items-center gap-3 card-hover neon-border group">
+                            <i class="fab fa-github text-2xl text-slate-300 group-hover:text-white transition-colors"></i>
+                            <div>
+                                <p class="text-slate-400 text-xs">GitHub</p>
+                                <p class="text-white text-sm font-medium">usman472</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/usman-bhatti-bb3a79283/" target="_blank"
+                            class="flex-1 glass-card rounded-xl p-5 flex items-center gap-3 card-hover neon-border group">
+                            <i class="fab fa-linkedin text-2xl text-slate-300 group-hover:text-blue-400 transition-colors"></i>
+                            <div>
+                                <p class="text-slate-400 text-xs">LinkedIn</p>
+                                <p class="text-white text-sm font-medium">Usman Bhatti</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <a href="#hero" class="text-xl font-bold gradient-text font-mono">&lt;UB /&gt;</a>
+                    <p class="text-slate-500 text-sm mt-1">AI Full-Stack Developer & Prompt Engineer</p>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="#about" class="text-slate-400 hover:text-cyan-400 transition-colors text-sm">About</a>
+                    <a href="#skills" class="text-slate-400 hover:text-cyan-400 transition-colors text-sm">Skills</a>
+                    <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors text-sm">Projects</a>
+                    <a href="#contact" class="text-slate-400 hover:text-cyan-400 transition-colors text-sm">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/usman472" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                        <i class="fab fa-github text-lg"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/usman-bhatti-bb3a79283/" target="_blank" class="text-slate-400 hover:text-blue-400 transition-colors">
+                        <i class="fab fa-linkedin text-lg"></i>
+                    </a>
+                    <a href="mailto:usman.bhatti@example.com" class="text-slate-400 hover:text-cyan-400 transition-colors">
+                        <i class="fas fa-envelope text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center">
+                <p class="text-slate-500 text-sm">
+                    &copy; <span id="currentYear"></span> Usman Bhatti. All rights reserved.
+                </p>
+            </div>
+        </div>
+
+        <!-- Back to Top -->
+        <a href="#hero"
+            class="fixed bottom-6 right-6 w-12 h-12 rounded-full btn-primary flex items-center justify-center text-white shadow-lg hover:shadow-violet-500/30 transition-all z-40 opacity-0 invisible"
+            id="backToTop">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== Loading Screen =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1200);
+        });
+
+        // ===== Current Year =====
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ===== Mobile Menu Toggle =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            document.body.style.overflow = mobileMenu.classList.contains('flex') ? 'hidden' : '';
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== Smooth Scroll =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== Active Nav Link =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ===== Scroll Reveal Animation =====
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== Back to Top Button =====
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.visibility = 'visible';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.visibility = 'hidden';
+            }
+        });
+
+        // ===== Counter Animation =====
+        const counters = document.querySelectorAll('[data-count]');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    let count = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        count += increment;
+                        if (count >= target) {
+                            entry.target.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(count);
+                        }
+                    }, 30);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // ===== Project Filter =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-violet-600', 'text-white');
+                    b.classList.add('glass-card', 'text-slate-300');
+                });
+                btn.classList.add('bg-violet-600', 'text-white');
+                btn.classList.remove('glass-card', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category.includes(filter)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // ===== Contact Form =====
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitIcon = document.getElementById('submitIcon');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            submitText.textContent = 'Sending...';
+            submitIcon.className = 'fas fa-spinner fa-spin';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                submitText.textContent = 'Send Message';
+                submitIcon.className = 'fas fa-paper-plane';
+                submitBtn.disabled = false;
+                contactForm.reset();
+
+                showToast('Message sent successfully! I\'ll get back to you soon.');
+            }, 2000);
+        });
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ===== Navbar Background on Scroll =====
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(2, 6, 23, 0.9)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
